@@ -1,0 +1,138 @@
+<div class="add-product-container">
+  <div class="form-header">
+    <h1>Add New Product</h1>
+    <p>Fill out the form below to add a new product to the store</p>
+  </div>
+
+  <!-- Success Message -->
+  @if (success()) {
+    <div class="alert success">
+      <h3>✅ Product Created Successfully!</h3>
+      <p>Your product has been added to the store. Redirecting to product details...</p>
+    </div>
+  }
+
+  <!-- Error Message -->
+  @if (error()) {
+    <div class="alert error">
+      <h3>❌ Error</h3>
+      <p>{{ error() }}</p>
+    </div>
+  }
+
+  <!-- Product Form -->
+  <form [formGroup]="productForm" (ngSubmit)="onSubmit()" class="product-form">
+
+    <!-- Title Field -->
+    <div class="form-group">
+      <label for="title">Product Title *</label>
+      <input
+        id="title"
+        type="text"
+        formControlName="title"
+        placeholder="Enter product title"
+        [class.error]="getFieldError('title')"
+      >
+      @if (getFieldError('title')) {
+        <span class="error-message">{{ getFieldError('title') }}</span>
+      }
+    </div>
+
+    <!-- Price Field -->
+    <div class="form-group">
+      <label for="price">Price ($) *</label>
+      <input
+        id="price"
+        type="number"
+        step="0.01"
+        min="0.01"
+        formControlName="price"
+        placeholder="0.00"
+        [class.error]="getFieldError('price')"
+      >
+      @if (getFieldError('price')) {
+        <span class="error-message">{{ getFieldError('price') }}</span>
+      }
+    </div>
+
+    <!-- Category Field -->
+    <div class="form-group">
+      <label for="category">Category *</label>
+      <select
+        id="category"
+        formControlName="category"
+        [class.error]="getFieldError('category')"
+      >
+        <option value="">Select a category</option>
+        <option value="electronics">Electronics</option>
+        <option value="jewelery">Jewelry</option>
+        <option value="men's clothing">Men's Clothing</option>
+        <option value="women's clothing">Women's Clothing</option>
+      </select>
+      @if (getFieldError('category')) {
+        <span class="error-message">{{ getFieldError('category') }}</span>
+      }
+    </div>
+
+    <!-- Image URL Field -->
+    <div class="form-group">
+      <label for="image">Image URL *</label>
+      <input
+        id="image"
+        type="url"
+        formControlName="image"
+        placeholder="https://example.com/image.jpg"
+        [class.error]="getFieldError('image')"
+      >
+      @if (getFieldError('image')) {
+        <span class="error-message">{{ getFieldError('image') }}</span>
+      }
+      @if (productForm.get('image')?.value && productForm.get('image')?.valid) {
+        <div class="image-preview">
+          <img [src]="productForm.get('image')?.value" alt="Preview" />
+        </div>
+      }
+    </div>
+
+    <!-- Description Field -->
+    <div class="form-group">
+      <label for="description">Description *</label>
+      <textarea
+        id="description"
+        formControlName="description"
+        rows="4"
+        placeholder="Enter detailed product description"
+        [class.error]="getFieldError('description')"
+      ></textarea>
+      @if (getFieldError('description')) {
+        <span class="error-message">{{ getFieldError('description') }}</span>
+      }
+    </div>
+
+    <!-- Form Actions -->
+    <div class="form-actions">
+      <button
+        type="button"
+        (click)="onReset()"
+        class="btn btn-secondary"
+        [disabled]="loading()"
+      >
+        Reset Form
+      </button>
+
+      <button
+        type="submit"
+        class="btn btn-primary"
+        [disabled]="loading() || productForm.invalid"
+      >
+        @if (loading()) {
+          <span class="spinner"></span>
+          Creating...
+        } @else {
+          Create Product
+        }
+      </button>
+    </div>
+
+  </form>
+</div>

@@ -1,0 +1,61 @@
+<div class="product-detail-container">
+  <!-- Loading State using Angular 19 @if control flow -->
+  @if (loading()) {
+    <div class="loading">
+      <div class="spinner"></div>
+      <p>Loading product details...</p>
+    </div>
+  }
+
+  <!-- Error State -->
+  @if (error() && !loading()) {
+    <div class="error">
+      <h2>Oops! Something went wrong</h2>
+      <p>{{ error() }}</p>
+      <button (click)="loadProduct()" class="retry-btn">Try Again</button>
+    </div>
+  }
+
+  <!-- Product Details -->
+  @if (product() && !loading() && !error()) {
+    <div class="product-card">
+      <div class="product-image-section">
+        <img [src]="product()!.image" [alt]="product()!.title" class="product-image">
+      </div>
+
+      <div class="product-info-section">
+        <div class="product-category">{{ product()!.category }}</div>
+        <h1 class="product-title">{{ product()!.title }}</h1>
+
+        <div class="rating-section">
+          <div class="stars">
+            @for (filled of getStarArray(product()!.rating.rate); track $index) {
+              @if (filled) {
+                <span class="star filled">★</span>
+              } @else {
+                <span class="star">☆</span>
+              }
+            }
+          </div>
+          <span class="rating-text">
+            {{ product()!.rating.rate }} ({{ product()!.rating.count }} reviews)
+          </span>
+        </div>
+
+        <div class="price-section">
+          <span class="price">${{ product()!.price }}</span>
+        </div>
+
+        <div class="description-section">
+          <h3>Description</h3>
+          <p class="description">{{ product()!.description }}</p>
+        </div>
+
+        <div class="action-section">
+          <button class="add-to-cart-btn">Add to Cart</button>
+          <button class="buy-now-btn">Buy Now</button>
+        </div>
+      </div>
+    </div>
+  }
+</div>

@@ -1,0 +1,79 @@
+<div class="data-management-container">
+  <div class="header">
+    <h1>Data Management</h1>
+    <p>Manage your SQLite database</p>
+  </div>
+
+  @if (message()) {
+    <div class="alert">{{ message() }}</div>
+  }
+
+  @if (storageInfo()) {
+    <div class="storage-info">
+      <h3>Database Information</h3>
+      <p>
+        Products: {{ storageInfo()!.productCount }} |
+        Size: {{ storageInfo()!.storageUsed }} |
+        Type: {{ storageInfo()!.databaseType }}
+      </p>
+    </div>
+  }
+
+  @if (diagnosticInfo()) {
+    <div class="diagnostic-info">
+      <h3>🔧 SQLite Diagnostic</h3>
+      <div class="diagnostic-grid">
+        <div class="diagnostic-item">
+          <strong>Initialized:</strong>
+          <span [class]="diagnosticInfo()!.initialized ? 'status-success' : 'status-error'">
+            {{ diagnosticInfo()!.initialized ? '✅ Yes' : '❌ No' }}
+          </span>
+        </div>
+        <div class="diagnostic-item">
+          <strong>Database:</strong>
+          <span [class]="diagnosticInfo()!.hasDatabase ? 'status-success' : 'status-error'">
+            {{ diagnosticInfo()!.hasDatabase ? '✅ Connected' : '❌ Not Connected' }}
+          </span>
+        </div>
+        <div class="diagnostic-item">
+          <strong>OPFS Storage:</strong>
+          <span [class]="diagnosticInfo()!.usingOPFS ? 'status-success' : 'status-warning'">
+            {{ diagnosticInfo()!.usingOPFS ? '✅ Persistent' : '⚠️ In-Memory' }}
+          </span>
+        </div>
+        <div class="diagnostic-item">
+          <strong>SQLite3 WASM:</strong>
+          <span [class]="diagnosticInfo()!.sqlite3Available ? 'status-success' : 'status-error'">
+            {{ diagnosticInfo()!.sqlite3Available ? '✅ Loaded' : '❌ Failed' }}
+          </span>
+        </div>
+        @if (diagnosticInfo()!.error) {
+          <div class="diagnostic-item error-item">
+            <strong>Error:</strong>
+            <span class="status-error">{{ diagnosticInfo()!.error }}</span>
+          </div>
+        }
+      </div>
+      <button (click)="loadDiagnosticInfo()" style="margin-top: 10px;">🔄 Refresh Diagnostic</button>
+    </div>
+  }
+
+  <div class="actions-section">
+    <button (click)="exportData()">Export</button>
+    <button (click)="clearAllData()">Clear</button>
+  </div>
+
+  <div class="products-section">
+    <h3>Products ({{ products().length }})</h3>
+    @if (products().length === 0) {
+      <p>No products found</p>
+    } @else {
+      @for (product of products(); track product.id) {
+        <div class="product-card">
+          <h4>{{ product.title }}</h4>
+          <p>${{ product.price }}</p>
+        </div>
+      }
+    }
+  </div>
+</div>

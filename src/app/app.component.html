@@ -1,0 +1,18 @@
+<header class="app-header">
+  <nav class="navbar">
+    <div class="nav-brand">
+      <h1>{{ title }}</h1>
+    </div>
+    <div class="nav-links">
+      <a routerLink="/data-management" routerLinkActive="active" class="home-link">🏠 Home</a>
+      <a routerLink="/add-product" routerLinkActive="active" class="add-product-link">+ Add Product</a>
+      <a routerLink="/product/1" routerLinkActive="active">Product 1</a>
+      <a routerLink="/product/2" routerLinkActive="active">Product 2</a>
+      <a routerLink="/product/3" routerLinkActive="active">Product 3</a>
+    </div>
+  </nav>
+</header>
+
+<main class="main-content">
+  <router-outlet></router-outlet>
+</main>

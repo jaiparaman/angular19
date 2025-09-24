@@ -1,0 +1,73 @@
+.app-header {
+  background-color: #1976d2;
+  color: white;
+  padding: 0;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  height: 60px;
+}
+
+.nav-brand h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  transition: background-color 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.add-product-link {
+  background-color: #28a745 !important;
+  font-weight: 600;
+}
+
+.add-product-link:hover {
+  background-color: #218838 !important;
+}
+
+.data-management-link {
+  background-color: #17a2b8 !important;
+  font-weight: 600;
+}
+
+.data-management-link:hover {
+  background-color: #138496 !important;
+}
+
+.main-content {
+  min-height: calc(100vh - 60px);
+  background-color: #f5f5f5;
+}
+
+/* Global styles */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
